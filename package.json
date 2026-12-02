@@ -181,10 +181,12 @@
     },
     "resolutions": {
         "sanitize-html": "2.18.1",
+        "cross-spawn@^6.0.5": "6.0.7",
         "cross-spawn@^7.0.6": "7.1.0",
         "ws@^8.11.0": "8.23.0",
         "mermaid/katex": "0.18.2",
         "glob@^10.3.7": "14.0.6",
+        "glob@^13.0.6": "14.0.6",
         "minimatch@^10.2.2": "11.0.8",
         "minimatch@^9.0.4": "11.0.8",
         "@types/node": "18.19.47",
