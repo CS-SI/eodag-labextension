@@ -119,7 +119,7 @@ export const ParameterGroup: React.FC<IParameterGroupProps> = ({
             isMulti={type === 'array'}
             options={enumList.map(item => ({
               value: item,
-              label: item.charAt(0).toUpperCase() + item.slice(1)
+              label: item
             }))}
           />
         )}
