@@ -57,6 +57,20 @@ jupyter lab build --minimize=False
 You can set `EODAG_LABEXTENSION__DEBUG=true` environment variable to display EODAG
 logging at `DEBUG` level.
 
+## Tests
+
+After completing the development install, run the Python tests with:
+
+```bash
+pytest -v
+```
+
+Run the TypeScript tests with:
+
+```bash
+jlpm test
+```
+
 ## Commit
 
 ### Pre-commit
