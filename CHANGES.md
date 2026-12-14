@@ -1,5 +1,49 @@
 # Release history
 
+## v5.3.3 (2026-12-14)
+
+### Bug Fixes
+
+- Preserve list-valued queryable selections across refreshes
+  ([#311](https://github.com/CS-SI/eodag-labextension/pull/311),
+  [`d034563`](https://github.com/CS-SI/eodag-labextension/commit/d034563edad23214f95d26ce31eefa3fad6ec3ba))
+
+- Preserve parameter dropdown value casing
+  ([#312](https://github.com/CS-SI/eodag-labextension/pull/312),
+  [`e909bd7`](https://github.com/CS-SI/eodag-labextension/commit/e909bd7085b87a14c41a68d146defe58044fb0fd))
+
+- **map**: Preserve last valid settings for unfinished coordinates
+  ([#313](https://github.com/CS-SI/eodag-labextension/pull/313),
+  [`c1c320c`](https://github.com/CS-SI/eodag-labextension/commit/c1c320c9743d6cb217817a4f006a19811f789883))
+
+### Build System
+
+- **deps**: Bump dompurify from 3.4.17 to 3.5.1
+  ([#319](https://github.com/CS-SI/eodag-labextension/pull/319),
+  [`5cf41f2`](https://github.com/CS-SI/eodag-labextension/commit/5cf41f2dbffd9bada0eed7df1f5aeefc95587e84))
+
+- **deps**: Patch vulnerable cross-spawn and ws versions
+  ([#317](https://github.com/CS-SI/eodag-labextension/pull/317),
+  [`dd3bfe8`](https://github.com/CS-SI/eodag-labextension/commit/dd3bfe8f6a621ccfd56d686e8b81c4013bf1e5a8))
+
+- **deps**: Patch vulnerable glob and minimatch dependencies
+  ([#314](https://github.com/CS-SI/eodag-labextension/pull/314),
+  [`4e233bb`](https://github.com/CS-SI/eodag-labextension/commit/4e233bbe73a15d5b3bcbdf3598ddf3b59405f804))
+
+- **deps**: Resolve cross-spawn, glob and minimatch security alerts
+  ([#320](https://github.com/CS-SI/eodag-labextension/pull/320),
+  [`65b7d40`](https://github.com/CS-SI/eodag-labextension/commit/65b7d4075c3d0983c3bb1239224e25ac76292851))
+
+- **deps**: Resolve vulnerable cross-spawn and glob versions
+  ([#318](https://github.com/CS-SI/eodag-labextension/pull/318),
+  [`015a309`](https://github.com/CS-SI/eodag-labextension/commit/015a3091cd82bb5abdb24af5196d469b3bff1df6))
+
+### Documentation
+
+- Add test instructions to contributing guide
+  ([#321](https://github.com/CS-SI/eodag-labextension/pull/321),
+  [`c6c48a9`](https://github.com/CS-SI/eodag-labextension/commit/c6c48a9b4ea2f8979233011623c6dc9ddc2ae2d7))
+
 ## v5.3.2 (2026-11-24)
 
 ### Bug Fixes
