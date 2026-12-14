@@ -42,3 +42,35 @@ export function selectParameterValue(
   }
   return selected;
 }
+
+export function displayedParameterValue(value: {
+  selected?: string | string[];
+  default?: string | string[];
+}): string | string[] | undefined {
+  return 'selected' in value ? value.selected : value.default;
+}
+
+export function createQueryablesRequestGuard() {
+  let version = 0;
+  return {
+    start: () => {
+      const current = ++version;
+      return () => current === version;
+    },
+    invalidate: () => {
+      version++;
+    }
+  };
+}
+
+// The server echoes a one-item list as a scalar default, so keep the user's own selection.
+export function carrySelected<
+  T extends { key: string; value: { [key: string]: any } }
+>(previous: T[], next: T[]): T[] {
+  return next.map(param => {
+    const old = previous.find(item => item.key === param.key);
+    return old && 'selected' in old.value
+      ? { ...param, value: { ...param.value, selected: old.value.selected } }
+      : param;
+  });
+}

@@ -2,7 +2,10 @@ import React, { ChangeEvent } from 'react';
 import Select, { MultiValue } from 'react-select';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { IFormInput, IParameter } from '../../types';
-import { selectParameterValue } from '../../utils/parameterValue';
+import {
+  displayedParameterValue,
+  selectParameterValue
+} from '../../utils/parameterValue';
 
 interface IParameterGroupProps {
   form: UseFormReturn<IFormInput, any, IFormInput>;
@@ -83,7 +86,7 @@ export const ParameterGroup: React.FC<IParameterGroupProps> = ({
 
   const renderSelectField = (param: IParameter, enumList: string[]) => {
     const { key, value, mandatory } = param;
-    const { type, title, default: defaultValue, selected } = value;
+    const { type, title } = value;
 
     const lowercaseTitle = title.charAt(0).toLowerCase() + title.slice(1);
 
@@ -100,7 +103,7 @@ export const ParameterGroup: React.FC<IParameterGroupProps> = ({
             classNamePrefix="jp-EodagWidget-select"
             aria-label={title}
             placeholder={`Select a ${lowercaseTitle}...`}
-            value={getSelectedValue(type, selected ?? defaultValue)}
+            value={getSelectedValue(type, displayedParameterValue(value))}
             onChange={selectedOption => {
               handleSelectChange(key, selectedOption, onChange);
             }}

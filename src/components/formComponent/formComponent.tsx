@@ -4,7 +4,7 @@
  */
 
 import 'isomorphic-fetch';
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import {
@@ -18,6 +18,10 @@ import { fetchQueryables } from '../../utils/fetchers/fetchQueryables';
 import { CarbonCalendarAddAlt } from '../icons';
 import { MapExtent } from '../map/mapExtent';
 import SearchService from '../../utils/searchService';
+import {
+  carrySelected,
+  createQueryablesRequestGuard
+} from '../../utils/parameterValue';
 import { IFormInput, IOptionType, IParameter } from '../../types';
 import { AdditionalParameterFields } from './additionalParameterFields';
 import { ParameterGroup } from './parameterGroup';
@@ -74,6 +78,12 @@ export const FormComponent: FC<IFormComponentsProps> = ({
   const [queryablesLoading, setQueryablesLoading] = useState(false);
   const [hasAdditionalParameters, setHasAdditionalParameters] = useState(true);
   const [optionalParams, setOptionalParams] = useState<IOptionType[]>([]);
+  const requestGuard = useRef(createQueryablesRequestGuard());
+  const refreshedParams = useRef<IParameter[]>();
+  const paramsScope = useRef<{
+    provider: string | null | undefined;
+    collection: string | null | undefined;
+  }>();
 
   const formValues = useWatch({ control: form.control });
 
@@ -119,10 +129,12 @@ export const FormComponent: FC<IFormComponentsProps> = ({
   };
 
   const fetchParameters = async (
-    query_params: { [key: string]: any } | undefined = undefined
-  ): Promise<IParameter[]> => {
+    query_params: { [key: string]: any } | undefined = undefined,
+    keepSelected = false
+  ): Promise<IParameter[] | undefined> => {
     let queryables;
 
+    const isCurrent = requestGuard.current.start();
     setQueryablesLoading(true);
     if (collectionValue) {
       // Isolate the fetch queryables call and handle errors specifically for it
@@ -133,15 +145,29 @@ export const FormComponent: FC<IFormComponentsProps> = ({
           query_params
         );
       } catch (error) {
-        return [];
+        if (isCurrent()) {
+          setQueryablesLoading(false);
+        }
+        return undefined;
       }
-      setParams(queryables.properties);
+      if (!isCurrent()) {
+        return undefined;
+      }
+      const properties = keepSelected
+        ? carrySelected(params, queryables.properties)
+        : queryables.properties;
+      paramsScope.current = {
+        provider: providerValue,
+        collection: collectionValue
+      };
+      refreshedParams.current = keepSelected ? properties : undefined;
+      setParams(properties);
 
       setHasAdditionalParameters(queryables.additionalProperties);
 
       setQueryablesLoading(false);
 
-      return queryables.properties;
+      return properties;
     } else {
       throw new Error('No parameters found');
     }
@@ -151,6 +177,9 @@ export const FormComponent: FC<IFormComponentsProps> = ({
     if (collectionValue) {
       fetchParameters()
         .then(params => {
+          if (!params) {
+            return;
+          }
           const defaultValues = params.reduce(
             (acc: { [key: string]: any }, param: IParameter) => {
               // Ensure param.value contains a 'default' property before accessing it
@@ -195,15 +224,23 @@ export const FormComponent: FC<IFormComponentsProps> = ({
         .catch(error => {
           console.error('Error fetching parameters:', error);
         });
+    } else {
+      setQueryablesLoading(false);
     }
+    return () => {
+      requestGuard.current.invalidate();
+      paramsScope.current = undefined;
+    };
   }, [providerValue, collectionValue, hasAdditionalParameters]);
 
   useEffect(() => {
     if (
-      !params ||
+      !params.length ||
+      params === refreshedParams.current ||
       hasAdditionalParameters ||
       !collectionValue ||
-      queryablesLoading
+      paramsScope.current?.provider !== providerValue ||
+      paramsScope.current?.collection !== collectionValue
     ) {
       return;
     }
@@ -228,7 +265,7 @@ export const FormComponent: FC<IFormComponentsProps> = ({
         )
       : undefined;
 
-    fetchParameters(query_params);
+    fetchParameters(query_params, true);
   }, [params]);
 
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
