@@ -39,10 +39,11 @@
         "clean:all": "jlpm run clean:lib && jlpm run clean:labextension",
         "clean:labextension": "rimraf eodag_labextension/labextension",
         "clean:lib": "rimraf lib tsconfig.tsbuildinfo",
-        "eslint": "eslint . --fix",
-        "eslint:check": "eslint .",
+        "eslint": "eslint src --fix",
+        "eslint:check": "eslint src",
         "install:extension": "jupyter-builder develop --overwrite .",
         "prepare": "jlpm run clean && jlpm run build:prod",
+        "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.mts",
         "watch": "run-p watch:src watch:labextension",
         "watch:labextension": "jupyter-builder watch .",
         "watch:src": "tsc -w"
