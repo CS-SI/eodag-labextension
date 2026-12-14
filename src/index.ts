@@ -17,6 +17,7 @@ import 'leaflet-draw/dist/leaflet.draw.css';
 
 import { EodagWidget } from './widget';
 import { MapSettings } from './types';
+import { finiteCoordinate } from './utils/mapCenter';
 
 const NAMESPACE = 'eodag-widget';
 const PLUGIN_ID = 'eodag-labextension:plugin';
@@ -43,10 +44,12 @@ function loadSetting(setting: ISettingRegistry.ISettings): void {
   const defaultMapSettings = setting.default('map') as MapSettings;
 
   if (eodagWidget) {
+    const previousMapSettings =
+      eodagWidget.lastMapSettings ?? defaultMapSettings;
     eodagWidget.updateMapSettings(
-      mapSettings?.lat ?? defaultMapSettings.lat,
-      mapSettings?.lon ?? defaultMapSettings.lon,
-      mapSettings?.zoom ?? defaultMapSettings.zoom
+      finiteCoordinate(mapSettings?.lat, previousMapSettings.lat),
+      finiteCoordinate(mapSettings?.lon, previousMapSettings.lon),
+      finiteCoordinate(mapSettings?.zoom, previousMapSettings.zoom)
     );
   }
 }

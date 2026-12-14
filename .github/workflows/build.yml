@@ -75,6 +75,7 @@ jobs:
         run: |
           jlpm
           jlpm eslint:check
+          jlpm test
           python -m pip install .
 
           jupyter server extension list 2>&1 | grep -ie "eodag[_-]labextension.*OK"\
