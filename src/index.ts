@@ -44,10 +44,12 @@ function loadSetting(setting: ISettingRegistry.ISettings): void {
   const defaultMapSettings = setting.default('map') as MapSettings;
 
   if (eodagWidget) {
+    const previousMapSettings =
+      eodagWidget.lastMapSettings ?? defaultMapSettings;
     eodagWidget.updateMapSettings(
-      finiteCoordinate(mapSettings?.lat, defaultMapSettings.lat),
-      finiteCoordinate(mapSettings?.lon, defaultMapSettings.lon),
-      finiteCoordinate(mapSettings?.zoom, defaultMapSettings.zoom)
+      finiteCoordinate(mapSettings?.lat, previousMapSettings.lat),
+      finiteCoordinate(mapSettings?.lon, previousMapSettings.lon),
+      finiteCoordinate(mapSettings?.zoom, previousMapSettings.zoom)
     );
   }
 }
