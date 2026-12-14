@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import type { IParameter } from '../src/types.ts';
 
 import {
   carrySelected,
@@ -51,14 +52,14 @@ test('clearing the control drops the value', () => {
 });
 
 test('a refresh keeps the selected list instead of the echoed scalar', () => {
-  const previous = [
+  const previous: IParameter[] = [
     {
       key: 'month',
       value: { type: 'string', selected: ['02'] },
       mandatory: false
     }
   ];
-  const next = [
+  const next: IParameter[] = [
     {
       key: 'month',
       value: { type: 'string', default: '02' },
@@ -73,14 +74,14 @@ test('a refresh keeps the selected list instead of the echoed scalar', () => {
 });
 
 test('a cleared selection stays cleared after a refresh', () => {
-  const previous = [
+  const previous: IParameter[] = [
     {
       key: 'month',
       value: { type: 'string', selected: undefined },
       mandatory: false
     }
   ];
-  const next = [
+  const next: IParameter[] = [
     { key: 'month', value: { type: 'string', default: '02' }, mandatory: false }
   ];
   const value = carrySelected(previous, next)[0].value;

@@ -147,6 +147,17 @@ export const FormComponent: FC<IFormComponentsProps> = ({
       } catch (error) {
         if (isCurrent()) {
           setQueryablesLoading(false);
+          if (keepSelected) {
+            return undefined;
+          }
+          paramsScope.current = {
+            provider: providerValue,
+            collection: collectionValue
+          };
+          refreshedParams.current = undefined;
+          setParams([]);
+          setOptionalParams([]);
+          return [];
         }
         return undefined;
       }
